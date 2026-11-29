@@ -284,7 +284,12 @@ module.exports = {head, rows};`,
     };
 }
 
-function buildDatasetV2TableTemplate(): EditorTemplateItem {
+function buildDatasetV2TableTemplate(datasetId?: string, columns?: string[]): EditorTemplateItem {
+    const resolvedDatasetId = datasetId || '<DATASET_ID>';
+    const resolvedColumns =
+        columns && columns.length > 0 ? columns.slice(0, 6) : ['category', 'amount'];
+    const columnsLiteral = JSON.stringify(resolvedColumns);
+
     return {
         qa: 'editor-template-dataset-v2-table',
         type: EDITOR_TYPE.TABLE_NODE,
@@ -302,7 +307,7 @@ function buildDatasetV2TableTemplate(): EditorTemplateItem {
             meta: JSON.stringify(
                 {
                     links: {
-                        DATASET: '<DATASET_ID>',
+                        DATASET: resolvedDatasetId,
                     },
                 },
                 null,
@@ -319,7 +324,7 @@ if (!datasetId || datasetId.startsWith('<')) {
         data: buildSource({
             datasetId,
             // Укажите реальные названия полей вашего датасета:
-            columns: ['category', 'amount'],
+            columns: ${columnsLiteral},
         }),
     };
 }`,
@@ -365,7 +370,12 @@ module.exports = {head, rows};`,
     };
 }
 
-function buildDatasetV2GravityTemplate(): EditorTemplateItem {
+function buildDatasetV2GravityTemplate(datasetId?: string, columns?: string[]): EditorTemplateItem {
+    const resolvedDatasetId = datasetId || '<DATASET_ID>';
+    const resolvedColumns =
+        columns && columns.length >= 2 ? columns.slice(0, 2) : ['month', 'value'];
+    const columnsLiteral = JSON.stringify(resolvedColumns);
+
     return {
         qa: 'editor-template-dataset-v2-gravity',
         type: EDITOR_TYPE.GRAVITY_CHARTS_NODE,
@@ -383,7 +393,7 @@ function buildDatasetV2GravityTemplate(): EditorTemplateItem {
             meta: JSON.stringify(
                 {
                     links: {
-                        DATASET: '<DATASET_ID>',
+                        DATASET: resolvedDatasetId,
                     },
                 },
                 null,
@@ -400,7 +410,7 @@ if (!datasetId || datasetId.startsWith('<')) {
         data: buildSource({
             datasetId,
             // Укажите ось X и меру Y из вашего датасета:
-            columns: ['month', 'value'],
+            columns: ${columnsLiteral},
         }),
     };
 }`,
@@ -600,12 +610,14 @@ function buildEmptyGravityTemplate(): EditorTemplateItem {
 
 export const getEditorTemplates = (args?: GetEditorTemplatesArgs): EditorTemplateItem[] => {
     const connectionId = args?.connectionId;
+    const datasetId = args?.datasetId;
+    const columns = args?.columns;
 
     return [
         buildDashSqlTableTemplate(connectionId),
         buildDashSqlHeatmapTemplate(connectionId),
-        buildDatasetV2TableTemplate(),
-        buildDatasetV2GravityTemplate(),
+        buildDatasetV2TableTemplate(datasetId, columns),
+        buildDatasetV2GravityTemplate(datasetId, columns),
         buildCustomControlsTemplate(),
         buildMarkdownKpiTemplate(),
         buildEmptyTableTemplate(),
