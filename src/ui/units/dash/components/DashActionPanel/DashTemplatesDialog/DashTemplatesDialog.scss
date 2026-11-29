@@ -1,0 +1,110 @@
+.dash-templates-dialog {
+    width: 820px;
+    max-width: 94vw;
+
+    &__toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 16px;
+    }
+
+    &__hint {
+        font-size: 13px;
+        color: var(--g-color-text-secondary);
+    }
+
+    &__grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+        gap: 14px;
+        max-height: 64vh;
+        overflow-y: auto;
+        padding-bottom: 4px;
+    }
+
+    &__card {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 12px;
+        border-radius: 10px;
+        border: 1px solid var(--g-color-line-generic);
+        background: var(--g-color-base-background);
+        color: var(--g-color-text-primary);
+        text-align: left;
+        cursor: pointer;
+        transition:
+            border-color 0.15s ease,
+            box-shadow 0.15s ease,
+            transform 0.12s ease;
+
+        &:hover {
+            border-color: var(--g-color-line-brand);
+            box-shadow: 0 4px 14px var(--g-color-sfx-shadow);
+            transform: translateY(-1px);
+        }
+    }
+
+    &__wireframe {
+        position: relative;
+        width: 100%;
+        height: 104px;
+        border-radius: 6px;
+        background: var(--g-color-base-generic-ultralight);
+        border: 1px solid var(--g-color-line-generic);
+        overflow: hidden;
+    }
+
+    &__wireframe-block {
+        position: absolute;
+        box-sizing: border-box;
+        border: 2px solid var(--g-color-base-generic-ultralight);
+        border-radius: 4px;
+
+        &_kind_title {
+            background: var(--g-color-base-neutral-medium);
+        }
+
+        &_kind_filter {
+            background: var(--g-color-base-info-light);
+        }
+
+        &_kind_kpi {
+            background: var(--g-color-base-positive-light);
+        }
+
+        &_kind_chart {
+            background: var(--g-color-base-brand-light, var(--g-color-base-info-medium));
+        }
+
+        &_kind_table {
+            background: var(--g-color-base-warning-light);
+        }
+
+        &_kind_info {
+            background: var(--g-color-base-misc-light);
+        }
+    }
+
+    &__card-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    &__card-title {
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.3;
+    }
+
+    &__card-desc {
+        font-size: 12px;
+        line-height: 1.4;
+        color: var(--g-color-text-secondary);
+    }
+}

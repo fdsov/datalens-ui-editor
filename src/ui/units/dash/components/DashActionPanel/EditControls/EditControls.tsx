@@ -10,6 +10,7 @@ import {REDO_HOTKEY, UNDO_HOTKEY} from 'ui/constants/misc';
 
 import EntryDialogues from '../../../../../components/EntryDialogues/EntryDialogues';
 import NavigationPrompt from '../../../../../components/NavigationPrompt/NavigationPrompt';
+import {DashTemplatesButton} from '../DashTemplatesDialog/DashTemplatesDialog';
 import {Description} from '../Description/Description';
 import {SaveDropDown} from '../SaveDropDown/SaveDropDown';
 
@@ -152,6 +153,7 @@ export const EditControls = (props: EditControlsProps) => {
                     {i18n('button_connections')}
                 </Button>
             )}
+            <DashTemplatesButton />
             <Button view="normal" size="m" onClick={onOpenDialogTabsClick} qa="action-button-tabs">
                 {i18n('button_tabs')}
             </Button>

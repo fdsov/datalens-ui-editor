@@ -1,4 +1,5 @@
 export const SET_TABS = Symbol('dash/SET_TABS');
+export const APPLY_DASH_TEMPLATE = Symbol('dash/APPLY_DASH_TEMPLATE');
 
 export const SET_ITEM_DATA = Symbol('dash/SET_ITEM_DATA');
 export const SET_COPIED_ITEM_DATA = Symbol('dash/SET_COPIED_ITEM_DATA');
