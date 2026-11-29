@@ -48,6 +48,8 @@ import {showToast} from '../../../../store/actions/toaster';
 import type {EntryGlobalState} from '../../../../store/typings/entryContent';
 import {RevisionsMode} from '../../../../store/typings/entryContent';
 import history from '../../../../utils/history';
+import type {ApplyDashTemplateMode, DashLayoutTemplate} from '../../constants/dashTemplates';
+import {buildDashDataWithTemplate} from '../../constants/dashTemplates';
 import type {DashTabChanged} from '../../containers/Dialogs/Tabs/TabItem';
 import {LOCK_DURATION, Mode} from '../../modules/constants';
 import type {CopiedConfigContext} from '../../modules/helpers';
@@ -986,6 +988,32 @@ export const setTabs = (tabs: DashTabChanged[]) => {
             payload: tabs,
         });
 
+        dispatch(addDashEditHistoryPoint());
+    };
+};
+
+export const applyDashLayoutTemplate = ({
+    template,
+    mode = 'append',
+}: {
+    template: DashLayoutTemplate;
+    mode?: ApplyDashTemplateMode;
+}) => {
+    return (dispatch: DashDispatch, getState: GetState) => {
+        const {data, tabId} = getState().dash;
+        if (!data) {
+            return;
+        }
+        const nextPayload = buildDashDataWithTemplate({
+            dashData: data,
+            currentTabId: tabId,
+            template,
+            mode,
+        });
+        dispatch({
+            type: actionTypes.APPLY_DASH_TEMPLATE as any,
+            payload: nextPayload,
+        });
         dispatch(addDashEditHistoryPoint());
     };
 };

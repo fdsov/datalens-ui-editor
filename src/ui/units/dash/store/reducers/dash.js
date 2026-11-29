@@ -233,6 +233,18 @@ function dash(state = initialState, action) {
                 tabId: newTabId,
             };
         }
+        case actionTypes.APPLY_DASH_TEMPLATE: {
+            const {tabs, counter, tabId: nextTabId} = action.payload;
+            return {
+                ...state,
+                data: update(data, {
+                    tabs: {$set: tabs},
+                    counter: {$set: counter},
+                }),
+                lastModifiedItemId: null,
+                tabId: nextTabId,
+            };
+        }
         case actionTypes.SET_CURRENT_TAB_DATA:
             return {
                 ...state,
