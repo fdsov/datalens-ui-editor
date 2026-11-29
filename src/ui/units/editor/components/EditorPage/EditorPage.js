@@ -73,7 +73,15 @@ const EditorPage = ({
 
     const urlSearch = new UrlSearch(window.location.search);
     const connectionId = urlSearch.get(URL_QUERY.CONNECTION_ID);
-    const templates = getEditorTemplates({connectionId});
+    const datasetId = urlSearch.get('datasetId') || undefined;
+    const columnsParam = urlSearch.get('columns');
+    const columns = columnsParam
+        ? columnsParam
+              .split(',')
+              .map((col) => col.trim())
+              .filter(Boolean)
+        : undefined;
+    const templates = getEditorTemplates({connectionId, datasetId, columns});
 
     React.useEffect(() => {
         async function getEntryItem() {

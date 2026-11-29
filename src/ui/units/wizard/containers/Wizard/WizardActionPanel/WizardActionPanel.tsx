@@ -19,6 +19,7 @@ import type {WidgetData} from '../../../actions/widget';
 import {WIZARD_EDIT_HISTORY_UNIT_ID} from '../../../constants';
 import {selectIsFullscreen, selectViewOnlyMode} from '../../../selectors/settings';
 
+import {WizardTemplatesButton} from './WizardTemplatesDialog/WizardTemplatesDialog';
 import {useWizardActionPanel} from './useWizardActionPanel';
 
 import './WizardActionPanel.scss';
@@ -119,6 +120,7 @@ export const WizardActionPanel: React.FC<WizardActionPanelProps> = (
             rightItems={
                 <React.Fragment>
                     <WizardActionPanelExtension />
+                    {!isViewOnlyMode && canEdit && <WizardTemplatesButton entry={entry} />}
                     <ChartSaveControls
                         className={b('save-controls')}
                         onClickButtonSave={handleSaveCallback}
